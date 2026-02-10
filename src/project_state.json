@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Family app to chat, share function invitations, and store/share memorable pictures.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Warm family scrapbook-style app logo, flat illustration with simple shapes (family-logo.dim_512x512.png)\n- Soft paper-texture background with subtle warm tones and light grain (scrapbook-bg.dim_1920x1080.png)\n- Set of 3 simple section icons in the same style: chat bubble, calendar invite, photo frame (section-icons.dim_1024x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-add-internet-identity-sign-in-and-require-authentication-to-access-the-family-app-features-chat-invitations-and-photo-gallery",
+      "title": "Add Internet Identity sign-in and require authentication to access the family app features (chat, invitations, and photo gallery).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-family-chat-feature-that-lets-authenticated-users-post-messages-and-browse-the-message-history",
+      "title": "Implement a family chat feature that lets authenticated users post messages and browse the message history.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-function-invitations-as-events-allow-authenticated-users-to-create-an-invitation-title-description-date-time-location-optional-rsvp-notes-and-list-view-invitations",
+      "title": "Implement function invitations as events: allow authenticated users to create an invitation (title, description, date/time, location, optional RSVP notes) and list/view invitations.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-memorable-pictures-feature-as-a-family-photo-gallery-allow-authenticated-users-to-upload-images-with-a-caption-and-view-them-in-a-gallery-and-detail-view",
+      "title": "Implement a memorable pictures feature as a family photo gallery: allow authenticated users to upload images with a caption and view them in a gallery and detail view.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-access-moderation-controls-allow-the-original-creator-of-a-chat-message-invitation-photo-to-delete-their-own-items-and-allow-any-authenticated-user-to-report-an-item-stored-as-a-report-record",
+      "title": "Add basic access moderation controls: allow the original creator of a chat message/invitation/photo to delete their own items, and allow any authenticated user to report an item (stored as a report record).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-simple-navigation-layout-with-three-main-sections-chat-invitations-and-photos-using-clear-english-labels-and-consistent-empty-loading-error-states",
+      "title": "Create a simple navigation layout with three main sections: Chat, Invitations, and Photos, using clear English labels and consistent empty/loading/error states.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-and-apply-a-cohesive-visual-theme-for-the-app-colors-typography-spacing-and-component-styling-appropriate-for-a-warm-family-scrapbook-vibe-avoid-blue-purple-and-use-it-consistently-across-all-pages",
+      "title": "Establish and apply a cohesive visual theme for the app (colors, typography, spacing, and component styling) appropriate for a warm family scrapbook vibe (avoid blue/purple), and use it consistently across all pages.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-images-under-frontend-public-assets-generated-and-render-them-in-the-ui-e-g-app-header-landing-and-or-section-headers-without-routing-image-generation-or-serving-through-the-backend",
+      "title": "Generate and include required static images under frontend/public/assets/generated and render them in the UI (e.g., app header/landing and/or section headers) without routing image generation or serving through the backend.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Family chat (messaging) feature",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Create and list function invitations/events for the family",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Upload, view, and share memorable pictures (family photo gallery)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Family hub app: chat, invitations, and photo memories",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,78 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-10T05:57:49.406Z",
+  "summary": "Diff adds a Motoko backend actor with chat/invitations/photos data types and access control, plus a frontend app with Internet Identity login gate, tab navigation (Chat/Events/Photos), CRUD UIs for chat/invitations/photos, and moderation UI (delete/report). Some requirements cannot be fully verified due to backend truncation and omitted added files (including likely generated images).",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Chat history loads with pagination (e.g., newest-first with a 'Load more' action).",
+      "reason": "UI provides a 'Load more messages' control, but the backend query shown returns the entire message list with no pagination parameters, and the UI slices client-side after fetching all messages. This does not demonstrate true pagination at the data/API level.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/Chat/ChatSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Users can see a list of invitations sorted by date (upcoming first).",
+      "reason": "The invitations list UI renders invitations in whatever order the hook returns; no explicit sorting is shown in the UI. Backend listing/sorting behavior is not visible in the truncated backend diff, so sorted-by-date (upcoming first) is not evidenced.",
+      "evidence": [
+        "frontend/src/components/Invitations/InvitationsSection.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin/secret-token based access-control initialization via URL parameter (\"caffeineAdminToken\") and backend authorization mixins.",
+      "reason": "BuildRequest requires only Internet Identity authentication and does not request any admin token bootstrap mechanism or secret URL parameter. The diff shows an admin token being read from URL params and used to initialize access control.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "User profile system (save/get user profile, profile setup modal) beyond the requested chat/invitations/photos features.",
+      "reason": "BuildRequest does not request user profiles or onboarding modal; it only requires II auth and the three main features. The diff adds profile storage and a mandatory profile setup step for entering a name.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/Auth/ProfileSetupModal.tsx",
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/Auth/LoginCard.tsx",
+    "frontend/src/components/Auth/ProfileSetupModal.tsx",
+    "frontend/src/components/Chat/ChatComposer.tsx",
+    "frontend/src/components/Chat/ChatMessageItem.tsx",
+    "frontend/src/components/Chat/ChatSection.tsx",
+    "frontend/src/components/Invitations/InvitationDetail.tsx",
+    "frontend/src/components/Invitations/InvitationForm.tsx",
+    "frontend/src/components/Invitations/InvitationsSection.tsx",
+    "frontend/src/components/Layout/AppLayout.tsx",
+    "frontend/src/components/Moderation/DeleteButton.tsx",
+    "frontend/src/components/Moderation/ReportDialog.tsx",
+    "frontend/src/components/Photos/PhotoDetail.tsx",
+    "frontend/src/components/Photos/PhotoGridItem.tsx",
+    "frontend/src/components/Photos/PhotoUploadForm.tsx",
+    "frontend/src/components/Photos/PhotosSection.tsx",
+    "frontend/src/components/States/AsyncState.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "kind": "build_request",
+  "title": "Family hub app: chat, invitations, and photo memories",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add Internet Identity sign-in and require authentication to access the family app features (chat, invitations, and photo gallery).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Create an app for my family where we can chat or list any function invitation or memorable pictures"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity before viewing or creating content.",
+        "Authenticated users can sign out and are returned to an unauthenticated state.",
+        "All create/update operations in the backend reject unauthenticated calls."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a family chat feature that lets authenticated users post messages and browse the message history.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...where we can chat..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can post a text message with a timestamp and author identity.",
+        "Chat history loads with pagination (e.g., newest-first with a 'Load more' action).",
+        "The UI updates after sending a message (optimistic update or refetch) without requiring a full page reload.",
+        "Backend stores messages persistently and returns them in a stable order."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement function invitations as events: allow authenticated users to create an invitation (title, description, date/time, location, optional RSVP notes) and list/view invitations.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...list any function invitation..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can create an invitation with at least: title and date/time; optional fields are saved when provided.",
+        "Users can see a list of invitations sorted by date (upcoming first).",
+        "Users can open an invitation detail view showing all saved fields and creator/timestamps.",
+        "Backend persists invitations and supports listing and fetching by ID."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a memorable pictures feature as a family photo gallery: allow authenticated users to upload images with a caption and view them in a gallery and detail view.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "...or memorable pictures"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload an image file and optionally add a caption.",
+        "Uploaded images appear in a gallery grid with upload time and uploader shown.",
+        "Users can open a single image detail view.",
+        "Backend persists image metadata and image bytes (or chunked bytes) and can serve them back to the frontend.",
+        "The app enforces a clear max upload size and shows a user-friendly validation error if exceeded."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add basic access moderation controls: allow the original creator of a chat message/invitation/photo to delete their own items, and allow any authenticated user to report an item (stored as a report record).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can delete only items they created; other users cannot delete them (backend enforced).",
+        "Reporting an item creates a backend record including reporter, item type, item ID, timestamp, and optional reason text.",
+        "UI provides delete actions only where allowed and a report action for all items."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a simple navigation layout with three main sections: Chat, Invitations, and Photos, using clear English labels and consistent empty/loading/error states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate between Chat, Invitations, and Photos without losing authentication state.",
+        "Each section has: loading indicator, empty state message, and error message with retry.",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Establish and apply a cohesive visual theme for the app (colors, typography, spacing, and component styling) appropriate for a warm family scrapbook vibe (avoid blue/purple), and use it consistently across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent palette and typography scale is applied across navigation, headings, cards, and buttons.",
+        "The theme is used across Chat, Invitations, and Photos pages with a unified layout style.",
+        "No blue/purple-dominant theme is used."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Generate and include required static images under frontend/public/assets/generated and render them in the UI (e.g., app header/landing and/or section headers) without routing image generation or serving through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images exist at frontend/public/assets/generated with the exact filenames specified in the image requirements.",
+        "Frontend references these images directly as static assets.",
+        "No backend endpoints are used to serve these generated theme images."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other immutable frontend paths; compose them from app code instead.",
+    "Do not use WebSockets or real-time chat infrastructure; implement chat updates via polling/refetching/refresh controls.",
+    "Do not use third-party authentication providers; only Internet Identity authentication is permitted.",
+    "Do not rely on external databases or external object storage for images."
+  ],
+  "nonGoals": [
+    "End-to-end encryption for chat messages.",
+    "Push notifications.",
+    "Public/shareable links outside the authenticated app.",
+    "Video uploads or large media streaming.",
+    "Complex event RSVP workflows beyond basic notes/reporting/deletion."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm family scrapbook-style app logo, flat illustration with simple shapes (family-logo.dim_512x512.png)",
+      "Soft paper-texture background with subtle warm tones and light grain (scrapbook-bg.dim_1920x1080.png)",
+      "Set of 3 simple section icons in the same style: chat bubble, calendar invite, photo frame (section-icons.dim_1024x256.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component that handles authentication state, profile setup modal display, and renders either the login screen or the authenticated app layout with section navigation.",
+  "frontend/src/hooks/useQueries.ts": "Comprehensive React Query hooks for all backend operations including user profiles, chat messages, invitations, and photos with proper caching, invalidation, and error handling.",
+  "frontend/src/components/Auth/LoginCard.tsx": "Login screen component with Internet Identity authentication, displaying the family logo, app description, and sign-in button with error handling.",
+  "frontend/src/components/Auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prompts for a display name and saves it to the backend, preventing dismissal until completed.",
+  "frontend/src/components/Layout/AppLayout.tsx": "Main authenticated layout with header (logo, user name, logout), tabbed navigation for Chat/Events/Photos sections, background texture, and footer with attribution.",
+  "frontend/src/components/Chat/ChatSection.tsx": "Chat section displaying message history with newest-first ordering, load-more pagination, refresh control, and the message composer for posting new messages.",
+  "frontend/src/components/Chat/ChatComposer.tsx": "Message composition form with textarea input, validation, loading state, and error handling for posting chat messages.",
+  "frontend/src/components/Chat/ChatMessageItem.tsx": "Individual chat message card displaying author name, timestamp, content, and action buttons (delete for owner, report for all users).",
+  "frontend/src/components/Invitations/InvitationsSection.tsx": "Events section showing upcoming invitations sorted by date, with create button, refresh control, and navigation to detail view or creation form.",
+  "frontend/src/components/Invitations/InvitationForm.tsx": "Form for creating new family events with required title and date/time fields, optional description, location, and RSVP notes with validation and error handling.",
+  "frontend/src/components/Invitations/InvitationDetail.tsx": "Detailed event view displaying all invitation information (date, time, location, description, RSVP notes, creator) with delete and report actions.",
+  "frontend/src/components/Photos/PhotosSection.tsx": "Photo gallery section with grid layout, upload button, refresh control, and navigation to photo detail view or upload form.",
+  "frontend/src/components/Photos/PhotoUploadForm.tsx": "Photo upload form with file selection, 2MB size validation, image preview, optional caption input, and progress feedback during upload.",
+  "frontend/src/components/Photos/PhotoGridItem.tsx": "Gallery grid item displaying photo thumbnail with caption, uploader name, timestamp, and hover actions, converting Uint8Array to standard Uint8Array for Blob compatibility.",
+  "frontend/src/components/Photos/PhotoDetail.tsx": "Full-size photo view with caption, uploader information, upload date, and action buttons, converting Uint8Array to standard Uint8Array for Blob compatibility.",
+  "frontend/src/components/Moderation/DeleteButton.tsx": "Reusable delete button with confirmation dialog for chat messages, invitations, and photos, only shown to content owners with proper authorization checks.",
+  "frontend/src/components/Moderation/ReportDialog.tsx": "Reusable report dialog for flagging inappropriate content with optional reason text, using explicit type-safe mutation calls for each content type (chat, invitation, photo).",
+  "frontend/src/components/States/AsyncState.tsx": "Reusable component for consistent loading, error, and empty state rendering with retry functionality across all sections.",
+  "frontend/src/index.css": "CSS entry point that imports the main stylesheet with Tailwind directives.",
+  "frontend/index.css": "Global styles with warm scrapbook-themed OKLCH color palette (cream backgrounds, warm browns, muted earth tones) for both light and dark modes, avoiding blue/purple dominance.",
+  "frontend/tailwind.config.js": "Tailwind configuration with warm scrapbook theme tokens, rounded font family, custom shadows, and extended color system matching the family hub aesthetic."
+}

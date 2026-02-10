@@ -1,0 +1,289 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Family hub app (authenticated): chat, invitations, and photo memories",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Require Internet Identity authentication for all family hub features, with profile setup and sign-out support.",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity before viewing or creating content.",
+        "Authenticated users can sign out and are returned to an unauthenticated state.",
+        "All create/update operations in the backend reject unauthenticated calls."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app root that gates all feature UI behind Internet Identity authentication (using the existing useInternetIdentity hook), shows a sign-in screen when unauthenticated, and provides a sign-out action. Use the authorization component concepts (authenticated vs guest) to ensure no content queries render before login. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Add a first-login profile setup modal that prompts for a friendly name and saves it via backend getCallerUserProfile/saveCallerUserProfile, following the authorization component guidance to avoid displaying principal IDs and to prevent modal flash during initial load. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook that loads the caller profile via useActor + actor.getCallerUserProfile and exposes loading/fetched states suitable for suppressing profile modal flash as described by the authorization component. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Auth/LoginCard.tsx",
+          "operation": "create",
+          "description": "Create a simple login UI that calls useInternetIdentity().login and displays login errors; also provide logout behavior that calls useInternetIdentity().clear and clears cached queries (React Query) to ensure a clean unauthenticated state per authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Keep InternetIdentityProvider and QueryClientProvider as the top-level providers, and ensure App can fully control gating/clearing cached data on logout (no feature queries should run before authentication)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the missing CSS entry referenced by frontend/src/main.tsx (imported as './index.css') and ensure it correctly includes/forwards the Tailwind/base styles currently located at frontend/index.css (e.g., by importing it) so the app renders correctly while authenticated/unauthenticated."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement authenticated family chat with posting, history browsing, and client-side pagination plus refresh controls (no real-time sockets).",
+      "acceptanceCriteria": [
+        "Users can post a text message with a timestamp and author identity.",
+        "Chat history loads with pagination (e.g., newest-first with a 'Load more' action).",
+        "The UI updates after sending a message (optimistic update or refetch) without requiring a full page reload.",
+        "Backend stores messages persistently and returns them in a stable order."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useChatMessages.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for fetching chat messages (actor.getChatMessages) with refetch/polling support and stable sorting (newest-first) plus client-side pagination (slice + 'Load more') to satisfy pagination without WebSockets."
+        },
+        {
+          "path": "frontend/src/components/Chat/ChatSection.tsx",
+          "operation": "create",
+          "description": "Create the Chat section UI: message list (newest-first), 'Load more' pagination, composer for posting messages (actor.postChatMessage), and refresh/retry controls. Show authorName and formatted timestamp; use identity principal comparison (authorization guidance) to support ownership checks in UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Chat/ChatComposer.tsx",
+          "operation": "create",
+          "description": "Add a chat composer component with validation (non-empty), submit loading state, and post-send behavior (optimistic append or refetch) without full reload."
+        },
+        {
+          "path": "frontend/src/components/Chat/ChatMessageItem.tsx",
+          "operation": "create",
+          "description": "Render a single chat message row/card with author, time, content, and integrated actions placeholder for delete/report (wired in REQ-5)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ChatSection into the main authenticated layout as one of the three primary sections (Chat)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement authenticated invitations (events) with create form, date-sorted list, and detail view.",
+      "acceptanceCriteria": [
+        "Users can create an invitation with at least: title and date/time; optional fields are saved when provided.",
+        "Users can see a list of invitations sorted by date (upcoming first).",
+        "Users can open an invitation detail view showing all saved fields and creator/timestamps.",
+        "Backend persists invitations and supports listing and fetching by ID."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useInvitations.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing invitations (actor.getInvitations) and loading a single invitation (actor.getInvitation), including sorting by dateTime ascending for upcoming-first and exposing retry states."
+        },
+        {
+          "path": "frontend/src/components/Invitations/InvitationsSection.tsx",
+          "operation": "create",
+          "description": "Create the Invitations section UI with list view (sorted upcoming-first), a create invitation form (actor.createInvitation), and selection-driven detail view. Include consistent loading/empty/error states and a manual refresh action."
+        },
+        {
+          "path": "frontend/src/components/Invitations/InvitationForm.tsx",
+          "operation": "create",
+          "description": "Add an invitation creation form with required title and date/time, optional description/location/rsvpNotes, inline validation, and submit loading state; on success, refresh list and open/confirm the new invitation without full reload."
+        },
+        {
+          "path": "frontend/src/components/Invitations/InvitationDetail.tsx",
+          "operation": "create",
+          "description": "Render invitation details: title, description, date/time, location, RSVP notes, creatorName, and timestamps, with integrated actions placeholder for delete/report (wired in REQ-5)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the InvitationsSection into the main authenticated layout as one of the three primary sections (Invitations)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement authenticated photo gallery with upload (caption + image bytes), grid gallery, and detail view with max upload size enforcement.",
+      "acceptanceCriteria": [
+        "Users can upload an image file and optionally add a caption.",
+        "Uploaded images appear in a gallery grid with upload time and uploader shown.",
+        "Users can open a single image detail view.",
+        "Backend persists image metadata and image bytes (or chunked bytes) and can serve them back to the frontend.",
+        "The app enforces a clear max upload size and shows a user-friendly validation error if exceeded."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/usePhotos.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for listing photos (actor.getPhotos) and fetching a single photo (actor.getPhoto), including memoized conversion helpers from Uint8Array to object URLs for rendering images."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotosSection.tsx",
+          "operation": "create",
+          "description": "Create the Photos section UI: upload panel, gallery grid with uploaderName and formatted upload time, selection-driven detail view, and consistent loading/empty/error states with retry."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotoUploadForm.tsx",
+          "operation": "create",
+          "description": "Add an image upload form that reads the chosen file into Uint8Array for actor.uploadPhoto, enforces a clear max upload size (constant shown in the UI), and shows a friendly validation error when exceeded. After success, refresh list without a full reload."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotoGridItem.tsx",
+          "operation": "create",
+          "description": "Render a single gallery tile with image preview, caption (if present), uploaderName, timestamp, and integrated actions placeholder for delete/report (wired in REQ-5)."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotoDetail.tsx",
+          "operation": "create",
+          "description": "Render a single photo detail view with larger image display, caption, uploaderName, timestamp, and integrated delete/report actions (wired in REQ-5)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the PhotosSection into the main authenticated layout as one of the three primary sections (Photos)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add moderation controls: owners can delete their own chat/invitation/photo items; any authenticated user can report items with an optional reason.",
+      "acceptanceCriteria": [
+        "A user can delete only items they created; other users cannot delete them (backend enforced).",
+        "Reporting an item creates a backend record including reporter, item type, item ID, timestamp, and optional reason text.",
+        "UI provides delete actions only where allowed and a report action for all items."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Moderation/ReportDialog.tsx",
+          "operation": "create",
+          "description": "Create a reusable report dialog that collects optional reason text and calls the appropriate backend report function (reportChatMessage/reportInvitation/reportPhoto) for the selected item; handle authorization trap errors gracefully per authorization guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Moderation/DeleteButton.tsx",
+          "operation": "create",
+          "description": "Create a reusable delete action with confirm prompt and loading state that calls the appropriate backend deleteOwn* function and refreshes the relevant React Query caches on success."
+        },
+        {
+          "path": "frontend/src/components/Chat/ChatMessageItem.tsx",
+          "operation": "modify",
+          "description": "Wire delete/report actions into each chat message: show delete only when the current authenticated principal matches message.author; always show report. Use authorization component guidance for comparing principals and handling unauthorized errors. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/Invitations/InvitationDetail.tsx",
+          "operation": "modify",
+          "description": "Wire delete/report actions into invitation detail: show delete only for the creator principal; always show report; refresh invitations list after deletion."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotoGridItem.tsx",
+          "operation": "modify",
+          "description": "Wire delete/report actions into photo tiles: show delete only for uploader principal; always show report; refresh photos list after deletion."
+        },
+        {
+          "path": "frontend/src/components/Photos/PhotoDetail.tsx",
+          "operation": "modify",
+          "description": "Wire delete/report actions into photo detail: show delete only for uploader principal; always show report; on delete, return to gallery view and refetch."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create a simple navigation layout for Chat, Invitations, and Photos with consistent English empty/loading/error states and retry.",
+      "acceptanceCriteria": [
+        "Users can navigate between Chat, Invitations, and Photos without losing authentication state.",
+        "Each section has: loading indicator, empty state message, and error message with retry.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared authenticated layout with a header and three-section navigation (Chat, Invitations, Photos) implemented as in-app tabs/segmented navigation to avoid introducing new routing dependencies; keep auth state intact across section switches."
+        },
+        {
+          "path": "frontend/src/components/States/AsyncState.tsx",
+          "operation": "create",
+          "description": "Create a small helper component for consistent loading/empty/error rendering patterns with an English retry action callback, used by all three sections."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Compose AppLayout with Chat/Invitations/Photos sections, ensuring section switches do not clear identity or cached actor; ensure unauthenticated users cannot access/see these sections."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Apply a warm family scrapbook visual theme (no blue/purple dominance) consistently across the app.",
+      "acceptanceCriteria": [
+        "A consistent palette and typography scale is applied across navigation, headings, cards, and buttons.",
+        "The theme is used across Chat, Invitations, and Photos pages with a unified layout style.",
+        "No blue/purple-dominant theme is used."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Update global CSS variables to a warm scrapbook palette (e.g., cream backgrounds, warm browns, muted reds/greens) and adjust base typography/spacing defaults; ensure the resulting theme is not blue/purple-dominant and is applied across the entire app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "If needed, extend Tailwind theme tokens (colors/radii/shadows) to support consistent card/button styling that matches the scrapbook vibe and works with the CSS variables-based color system."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout styling for header, navigation, and content containers (cards, headings, buttons) using the warm theme tokens so Chat/Invitations/Photos feel unified."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add required generated static images under frontend/public/assets/generated and render them in the UI without backend serving.",
+      "acceptanceCriteria": [
+        "Generated images exist at frontend/public/assets/generated with the exact filenames specified in the image requirements.",
+        "Frontend references these images directly as static assets.",
+        "No backend endpoints are used to serve these generated theme images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/family-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static image asset: Warm family scrapbook-style app logo, flat illustration with simple shapes. Store exactly at frontend/public/assets/generated/family-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/scrapbook-bg.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated static image asset: Soft paper-texture background with subtle warm tones and light grain. Store exactly at frontend/public/assets/generated/scrapbook-bg.dim_1920x1080.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/section-icons.dim_1024x256.png",
+          "operation": "create",
+          "description": "Add the generated static image asset: Set of 3 simple section icons in the same style (chat bubble, calendar invite, photo frame). Store exactly at frontend/public/assets/generated/section-icons.dim_1024x256.png."
+        },
+        {
+          "path": "frontend/src/components/Layout/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Reference the static assets directly in the UI: use frontend/public/assets/generated/family-logo.dim_512x512.png in the app header, apply frontend/public/assets/generated/scrapbook-bg.dim_1920x1080.png as a decorative background layer, and display the correct slice(s) of frontend/public/assets/generated/section-icons.dim_1024x256.png alongside the three section labels (Chat, Invitations, Photos). Ensure these are served as static assets and not via any backend capability."
+        }
+      ]
+    }
+  ]
+}

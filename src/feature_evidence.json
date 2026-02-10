@@ -1,0 +1,188 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-internet-identity-sign-in-and-require-authentication-to-access-the-family-app-features-chat-invitations-and-photo-gallery",
+      "featureTitle": "Add Internet Identity sign-in and require authentication to access the family app features (chat, invitations, and photo gallery).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Auth/LoginCard.tsx",
+        "frontend/src/components/Auth/ProfileSetupModal.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-family-chat-feature-that-lets-authenticated-users-post-messages-and-browse-the-message-history",
+      "featureTitle": "Implement a family chat feature that lets authenticated users post messages and browse the message history.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Chat/ChatComposer.tsx",
+        "frontend/src/components/Chat/ChatMessageItem.tsx",
+        "frontend/src/components/Chat/ChatSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-function-invitations-as-events-allow-authenticated-users-to-create-an-invitation-title-description-date-time-location-optional-rsvp-notes-and-list-view-invitations",
+      "featureTitle": "Implement function invitations as events: allow authenticated users to create an invitation (title, description, date/time, location, optional RSVP notes) and list/view invitations.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Invitations/InvitationDetail.tsx",
+        "frontend/src/components/Invitations/InvitationForm.tsx",
+        "frontend/src/components/Invitations/InvitationsSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-memorable-pictures-feature-as-a-family-photo-gallery-allow-authenticated-users-to-upload-images-with-a-caption-and-view-them-in-a-gallery-and-detail-view",
+      "featureTitle": "Implement a memorable pictures feature as a family photo gallery: allow authenticated users to upload images with a caption and view them in a gallery and detail view.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Photos/PhotoDetail.tsx",
+        "frontend/src/components/Photos/PhotoGridItem.tsx",
+        "frontend/src/components/Photos/PhotoUploadForm.tsx",
+        "frontend/src/components/Photos/PhotosSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-access-moderation-controls-allow-the-original-creator-of-a-chat-message-invitation-photo-to-delete-their-own-items-and-allow-any-authenticated-user-to-report-an-item-stored-as-a-report-record",
+      "featureTitle": "Add basic access moderation controls: allow the original creator of a chat message/invitation/photo to delete their own items, and allow any authenticated user to report an item (stored as a report record).",
+      "files": [
+        "frontend/src/components/Chat/ChatMessageItem.tsx",
+        "frontend/src/components/Invitations/InvitationDetail.tsx",
+        "frontend/src/components/Moderation/DeleteButton.tsx",
+        "frontend/src/components/Moderation/ReportDialog.tsx",
+        "frontend/src/components/Photos/PhotoDetail.tsx",
+        "frontend/src/components/Photos/PhotoGridItem.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-simple-navigation-layout-with-three-main-sections-chat-invitations-and-photos-using-clear-english-labels-and-consistent-empty-loading-error-states",
+      "featureTitle": "Create a simple navigation layout with three main sections: Chat, Invitations, and Photos, using clear English labels and consistent empty/loading/error states.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout/AppLayout.tsx",
+        "frontend/src/components/States/AsyncState.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-and-apply-a-cohesive-visual-theme-for-the-app-colors-typography-spacing-and-component-styling-appropriate-for-a-warm-family-scrapbook-vibe-avoid-blue-purple-and-use-it-consistently-across-all-pages",
+      "featureTitle": "Establish and apply a cohesive visual theme for the app (colors, typography, spacing, and component styling) appropriate for a warm family scrapbook vibe (avoid blue/purple), and use it consistently across all pages.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/Layout/AppLayout.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-include-required-static-images-under-frontend-public-assets-generated-and-render-them-in-the-ui-e-g-app-header-landing-and-or-section-headers-without-routing-image-generation-or-serving-through-the-backend",
+      "featureTitle": "Generate and include required static images under frontend/public/assets/generated and render them in the UI (e.g., app header/landing and/or section headers) without routing image generation or serving through the backend.",
+      "files": [
+        "frontend/src/components/Layout/AppLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
